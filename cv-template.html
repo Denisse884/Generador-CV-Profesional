@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Denisse Garcia</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 5px 20px;
+        }
+
+        .download-btn {
+            position: fixed;
+            top: 5px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .download-btn:hover {
+            background: #2980b9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 5px auto;
+            background: white;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            min-height: 1100px;
+        }
+
+        .left-column {
+            background: #2c3e50;
+            color: white;
+            padding: 20px 25px;
+        }
+
+        .right-column {
+            padding: 20px 30px;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .job-title {
+            font-size: 14px;
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .left-column .section-title {
+            border-bottom: 2px solid #3498db;
+        }
+
+        .contact-item {
+            margin-bottom: 10px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .contact-item strong {
+            display: block;
+            margin-bottom: 2px;
+            font-size: 11px;
+            color: #3498db;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            padding: 6px 0;
+            font-size: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .skills-list li:before {
+            content: "▸ ";
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .experience-item {
+            margin-bottom: 12px;
+        }
+
+        .experience-item h3 {
+            font-size: 14px;
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+
+        .company {
+            font-weight: 600;
+            color: #3498db;
+            font-size: 13px;
+        }
+
+        .period {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-bottom: 6px;
+        }
+
+        .experience-item ul {
+            margin-left: 18px;
+            margin-top: 5px;
+        }
+
+        .experience-item li {
+            margin-bottom: 4px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        .education-item {
+            margin-bottom: 10px;
+        }
+
+        .education-item h3 {
+            font-size: 13px;
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+
+        .education-item .school {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        .education-item .year {
+            font-size: 11px;
+            color: #95a5a6;
+        }
+
+        .education-item .status {
+            font-size: 11px;
+            color: #27ae60;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .about {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .projects-item {
+            margin-bottom: 8px;
+        }
+
+        .projects-item strong {
+            color: #2c3e50;
+            font-size: 12px;
+        }
+
+        .projects-item p {
+            font-size: 12px;
+            color: #555;
+            margin-top: 2px;
+            line-height: 1.5;
+        }
+
+        .license-list {
+            list-style: none;
+        }
+
+        .license-list li {
+            padding: 5px 0;
+            font-size: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .license-list li:before {
+            content: "✓ ";
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .section-spacing {
+            margin-bottom: 15px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="descargarPDF()">📥 Descargar PDF</button>
+
+    <div class="container" id="cv-content">
+        <!-- Columna Izquierda -->
+        <div class="left-column">
+            <div class="profile-section">
+                <h1>Denisse Garcia<br>Brañez</h1>
+                <div class="job-title">ANALISTA EN SISTEMAS</div>
+            </div>
+
+            <div class="section-spacing">
+                <h2 class="section-title">CONTACTO</h2>
+                <div class="contact-item">
+                    <strong>RUT</strong>
+                    24.536.134-3
+                </div>
+                <div class="contact-item">
+                    <strong>Teléfono</strong>
+                    +569 26173255
+                </div>
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    denbra.1993@gmail.com
+                </div>
+                <div class="contact-item">
+                    <strong>GitHub</strong>
+                    github.com/Denisse884
+                </div>
+            </div>
+
+            <div class="section-spacing">
+                <h2 class="section-title">HABILIDADES</h2>
+                <ul class="skills-list">
+                    <li>Creatividad e innovación</li>
+                    <li>Habilidades comunicativas</li>
+                    <li>Facilidad para aprender</li>
+                    <li>Resolución de problemas</li>
+                    <li>Trabajo en equipo</li>
+                    <li>Lógica de sistemas</li>
+                    <li>Desarrollo Web</li>
+                    <li>Control de versiones (Git)</li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="section-title">LICENCIAS</h2>
+                <ul class="license-list">
+                    <li>Clase A4 (Profesional)</li>
+                    <li>Clase D (Maquinaria)</li>
+                    <li>Clase B</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Columna Derecha -->
+        <div class="right-column">
+            <div class="about">
+                Egresada de Técnico Nivel Superior en Analista de Sistemas de INACAP Calama, en búsqueda de mi Práctica Profesional. Actualmente continúo estudios en Ingeniería en Informática. Soy una persona disciplinada, con gran capacidad analítica y experiencia en entornos de alta exigencia (Minería). Busco una oportunidad para aplicar mis conocimientos técnicos y apoyar los procesos informáticos de su empresa.
+            </div>
+
+            <div class="section-spacing">
+                <h2 class="section-title">EXPERIENCIA LABORAL</h2>
+
+                <div class="experience-item">
+                    <h3>Rigger</h3>
+                    <div class="company">JYV (Transporte y Mantenimiento)</div>
+                    <div class="period">2023 - 2024</div>
+                    <ul>
+                        <li>Gestión de maniobras de izaje y seguridad operativa</li>
+                        <li>Demostrada capacidad de trabajo en equipo y responsabilidad en terreno</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Auxiliar de Aseo</h3>
+                    <div class="company">ARAMARK (Minera El Abra)</div>
+                    <div class="period">2018 - 2022</div>
+                    <ul>
+                        <li>Experiencia en faena minera bajo estrictos protocolos de seguridad y sistemas de turnos</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Reponedora</h3>
+                    <div class="company">LIDER (Supermercado)</div>
+                    <div class="period">2014 - 2017</div>
+                    <ul>
+                        <li>Manejo de inventarios y organización de stock</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-spacing">
+                <h2 class="section-title">EDUCACIÓN</h2>
+
+                <div class="education-item">
+                    <h3>Técnico Nivel Superior en Analista de Sistemas</h3>
+                    <div class="school">INACAP Sede Calama</div>
+                    <div class="year">2021 - 2023</div>
+                    <div class="status">EGRESADA (Disponible para Práctica Profesional)</div>
+                </div>
+
+                <div class="education-item">
+                    <h3>Ingeniería en Informática</h3>
+                    <div class="school">INACAP Sede Calama</div>
+                    <div class="year">2026</div>
+                    <div class="status">Continuidad de estudios en curso</div>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="section-title">PROYECTOS DESTACADOS</h2>
+
+                <div class="projects-item">
+                    <strong>Unity:</strong>
+                    <p>Programación de lógica y diseño de niveles para videojuegos</p>
+                </div>
+
+                <div class="projects-item">
+                    <strong>Desarrollo:</strong>
+                    <p>Creación de páginas web con Python y aplicaciones en Android Studio</p>
+                </div>
+
+                <div class="projects-item">
+                    <strong>Documentación:</strong>
+                    <p>Generación de manuales de sistemas y gestión de bases de datos</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function descargarPDF() {
+            const element = document.getElementById('cv-content');
+            const opt = {
+                margin: 0,
+                filename: 'CV_Denisse_Garcia.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html>
